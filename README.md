@@ -42,7 +42,9 @@ with one `response.set_data()`.
 
 **Header rules** (the body is not read): `X-Robots-Tag: noindex, nofollow` is added to a response whose first path segment
 is in `noindex_paths` (any status, the case ignored: `/login`, `/orders/SO-0001`), and to an HTML response with a status
-of 400 or more (`noindex_errors`). It is not added when the response already has that value.
+of 400 or more (`noindex_errors`), and to the copies of the pages that Wiki 3 serves for agents below a configured space:
+`<page>.md` (a 200 answer of the type `text/markdown`) and `<space>/llms.txt`. They repeat the pages, so they stay readable and out
+of the index. It is not added when the response already has that value.
 
 **Body rules**, only for a `200` `text/html` (UTF-8) response whose path is a published page in the sidebar of a configured
 space (so the editor, the revisions, a new page, a patch preview and every non-Wiki page never match; the query arguments

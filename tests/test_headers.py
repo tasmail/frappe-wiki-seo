@@ -1,4 +1,5 @@
-"""The header rules: `X-Robots-Tag: noindex, nofollow` on the service paths and on HTML error pages, never the body."""
+"""The header rules: `X-Robots-Tag: noindex, nofollow` on the service paths, on HTML error pages and on the copies of the
+pages that Wiki 3 serves for agents; never the body."""
 
 import pytest
 from conftest import fixture, html_response, make_request
@@ -80,3 +81,25 @@ def test_the_header_is_added_once(fossdoc, present):
 def test_another_robots_value_gets_ours_next_to_it(fossdoc):
 	response = html_response(status=404, headers={"X-Robots-Tag": "noarchive"})
 	assert robots(run(response, "/x")) == ["noarchive", "noindex, nofollow"]
+
+
+@pytest.mark.parametrize(
+	"path", ["/docs/docs-overview.md", "/ru/docs/docs-overview.md", "/Docs/Docs-Overview.md"]
+)
+def test_the_markdown_of_a_wiki_page_stays_out_of_the_index(fossdoc3, path):
+	response = run(Response(b"# Overview", content_type="text/markdown; charset=utf-8"), path)
+	assert robots(response) == ["noindex, nofollow"]
+	assert response.get_data() == b"# Overview" and "X-Wiki-Seo" not in response.headers
+
+
+@pytest.mark.parametrize("path", ["/docs/llms.txt", "/en/docs/llms.txt"])
+def test_the_llms_index_of_a_space_stays_out_of_the_index(fossdoc3, path):
+	assert robots(run(Response(b"# Docs", content_type="text/plain; charset=utf-8"), path)) == [
+		"noindex, nofollow"
+	]
+
+
+def test_a_page_whose_address_ends_with_md_and_a_file_outside_the_spaces_get_no_header(fossdoc3):
+	assert robots(run(html_response(fixture("wiki3_uk.html")), "/docs/readme.md")) == []
+	assert robots(run(Response(b"# Site", content_type="text/plain"), "/llms.txt")) == []
+	assert robots(run(Response(b"# Other", content_type="text/markdown"), "/other/page.md")) == []

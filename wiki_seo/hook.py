@@ -226,13 +226,20 @@ def route_map_or_none():
 
 
 def header_rules(config: Config, path: str, response) -> bool:
-	"""Whether `X-Robots-Tag: noindex, nofollow` is to be added: a service path (any status) or an HTML error page."""
+	"""Whether `X-Robots-Tag: noindex, nofollow` is to be added.
+
+	A service path (any status), an HTML error page, or a copy of the pages of a space that Wiki 3 serves for agents.
+	"""
 	present = [value.replace(" ", "").lower() for value in response.headers.getlist(ROBOTS_HEADER)]
 	if ROBOTS_VALUE.replace(" ", "") in present:
 		return False
 	# `/orders` and `/orders/SO-0001` alike; the query string is not part of `request.path`
 	segment = path.strip("/").split("/", 1)[0].lower()
 	if segment and segment in config.noindex_paths:
+		return True
+	# Wiki 3: `<page>.md` and `<space>/llms.txt` repeat the pages; an agent still reads them, a search engine lists the page
+	agent_copy = response.mimetype == "text/markdown" or path.lower().endswith("/llms.txt")
+	if agent_copy and response.status_code == 200 and in_spaces(config, path):
 		return True
 	return config.noindex_errors and response.status_code >= 400 and response.mimetype == "text/html"
 
