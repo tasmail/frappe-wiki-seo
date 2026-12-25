@@ -70,10 +70,12 @@ caches). It never raises; on a failure the page is rendered in the language of t
 `<html lang>` and the language meta (a no-op after the first hook), the `hreflang` links, and `og:site_name`, where the
 name of the space that Wiki 3 prints is replaced by `site_name`. The header rules are the same. The route map is made
 from the published spaces and their published documents that are neither a group nor an external link (two queries),
-and the `doc_events` of Wiki Document delete its key. `title_suffix` is not used on Wiki 3.
+and the `doc_events` of Wiki Document delete its key. `title_suffix` is not used on Wiki 3. Only a page whose route
+is the route of its space and one more segment (`docs/page`, as the publisher and the migration from Wiki 2 write it) is in
+the map; a page made in the editor of Wiki 3 has its group in the route (`docs/group/page`) and is left alone.
 
 **Route map.** `{route: (space, slug)}` and the first page of each sidebar, made by two `frappe.get_all` queries (the
-sidebars of the Wiki Spaces, the published Wiki Pages) and kept in `frappe.cache` under `wiki_seo:routes` for 600 s. The
+sidebars of the Wiki Spaces, the published Wiki Pages) and kept in `frappe.cache` under `wiki_seo:route_map` for 600 s. The
 `doc_events` of Wiki Page (`on_update`, `on_trash`, `after_rename`) and Wiki Space (`on_update`, `on_trash`) delete the
 key. The route map is asked only for a path under a configured space (the case ignored). Limits, all bounded by the
 600 s TTL: a change that fires no document event (SQL, a patch, a method that writes with `frappe.db.set_value`, such as

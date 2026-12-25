@@ -134,6 +134,28 @@ def test_a_served_page_of_wiki_3_gets_the_language_the_pairs_and_the_site_name(
 	assert data[data.index(b"</head>") :] == original[original.index(b"</head>") :]
 
 
+def test_a_head_request_gets_the_language_too(fossdoc3):
+	fossdoc3.local.request = make_request(f"/ru/docs/{SLUG}", method="HEAD")
+	fossdoc3.local.lang = "en"
+
+	hook.before_request()
+
+	assert fossdoc3.local.lang == "ru"
+
+
+def test_an_error_in_a_rule_leaves_the_page_as_it_was(fossdoc3, monkeypatch):
+	def broken(*args, **kwargs):
+		raise ValueError("a rule failed")
+
+	monkeypatch.setattr(hook, "add_site_name", broken)
+	original = fixture("wiki3_uk.html")
+	response = html_response(original)
+
+	hook.after_request(response=response, request=make_request(f"/docs/{SLUG}"))
+
+	assert response.get_data() == original and "X-Wiki-Seo" not in response.headers
+
+
 def test_a_second_pass_changes_nothing(fossdoc3):
 	response = html_response(fixture("wiki3_ru.html"))
 	request = make_request(f"/ru/docs/{SLUG}")

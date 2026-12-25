@@ -9,7 +9,7 @@ match. The map holds the routes of every space; the hook looks only at the space
 
 import frappe
 
-CACHE_KEY = "wiki_seo:routes"
+CACHE_KEY = "wiki_seo:route_map"  # not the key of the first release: its value had no `wiki3`
 TTL = 600  # seconds: the bound of staleness after a change that fires no document event (SQL, a patch)
 
 

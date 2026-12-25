@@ -39,7 +39,7 @@ def test_the_map_is_cached_for_600_seconds_and_built_once(frappe_stub):
 	for _ in range(5):
 		assert routes.get().page("/docs/a") == ("docs", "a")
 	assert frappe_stub.wiki.queries == ["Wiki Space", "Wiki Page"]
-	assert frappe_stub.cache.ttls == {"wiki_seo:routes": 600}
+	assert frappe_stub.cache.ttls == {"wiki_seo:route_map": 600}
 	assert routes.TTL == 600
 
 
@@ -51,7 +51,7 @@ def test_a_document_event_drops_the_map(frappe_stub):
 	routes.clear(object(), "on_update")
 	routes.clear(object(), "after_rename", "old", "new", False)
 	assert routes.get().page("/ru/docs/a") == ("ru/docs", "a")
-	assert frappe_stub.cache.calls.count(("delete", "wiki_seo:routes")) == 2
+	assert frappe_stub.cache.calls.count(("delete", "wiki_seo:route_map")) == 2
 
 
 def test_a_cache_failure_leaves_the_page_untouched(fossdoc):
