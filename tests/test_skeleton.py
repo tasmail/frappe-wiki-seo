@@ -20,10 +20,16 @@ def test_hooks_name_the_app_and_handlers_that_exist():
 	hooks = importlib.import_module("wiki_seo.hooks")
 	assert hooks.app_name == "wiki_seo" and hooks.required_apps == ["frappe"]
 	assert hooks.after_request == ["wiki_seo.hook.after_request"]
-	assert set(hooks.doc_events) == {"Wiki Page", "Wiki Space"}
-	assert set(hooks.doc_events["Wiki Page"]) == {"on_update", "on_trash", "after_rename"}
+	assert hooks.before_request == ["wiki_seo.hook.before_request"]
+	assert set(hooks.doc_events) == {"Wiki Page", "Wiki Document", "Wiki Space"}
+	for doctype in ("Wiki Page", "Wiki Document"):
+		assert set(hooks.doc_events[doctype]) == {"on_update", "on_trash", "after_rename"}
 	assert set(hooks.doc_events["Wiki Space"]) == {"on_update", "on_trash"}
-	for path in hooks.after_request + [h for events in hooks.doc_events.values() for h in events.values()]:
+	for path in (
+		hooks.before_request
+		+ hooks.after_request
+		+ [h for events in hooks.doc_events.values() for h in events.values()]
+	):
 		assert callable(_resolve(path))
 
 
@@ -43,7 +49,7 @@ def test_frappe_is_a_bench_dependency_not_a_pip_one():
 	project = tomllib.loads((ROOT / "pyproject.toml").read_text())
 	assert project["project"]["name"] == "wiki_seo"
 	assert project["project"]["dependencies"] == []
-	assert project["tool"]["bench"]["frappe-dependencies"]["frappe"] == ">=15.0.0,<16.0.0"
+	assert project["tool"]["bench"]["frappe-dependencies"]["frappe"] == ">=15.0.0,<17.0.0"
 	assert project["project"]["requires-python"] == ">=3.10"
 	assert importlib.import_module("wiki_seo").__version__
 

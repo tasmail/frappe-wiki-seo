@@ -1,4 +1,9 @@
-"""The `after_request` hook: SEO fixes of the Wiki pages in the served HTML, and `X-Robots-Tag` on errors and service pages.
+"""The request hooks: SEO fixes of the Wiki pages in the served HTML, and `X-Robots-Tag` on errors and service pages.
+
+Wiki 3 (Frappe 16) writes the title (`meta_title` of the page), the canonical link and the language of the request
+itself, so there `before_request` sets the language of the request to the language of the space (the page then has
+the right `<html lang>`, language meta and interface texts), and `after_request` adds only the `hreflang` links and
+sets `og:site_name`; the title suffix and the logo link are rules of Wiki 2 (Frappe 15) alone.
 
 Frappe calls the hook for every request, in `finally`, after the page is rendered (and after the page cache and the
 HTML cache of the Wiki stored it, so a cached hit is rewritten too). The whole hook is wrapped in `try/except`: it never
@@ -140,6 +145,28 @@ def _log(kind: str, message: str):
 		pass
 
 
+def before_request():
+	try:
+		_before_request()
+	except Exception:  # noqa: BLE001  the page is then rendered in the language of the visitor, as without the app
+		_log("language", "wiki_seo: the language of the space was not set, the request goes on as it was")
+
+
+def _before_request():
+	"""Wiki 3: render a page of a configured space in the language of the space."""
+	config = load_config()
+	request = getattr(frappe.local, "request", None)
+	if config is None or request is None or request.method not in ("GET", "HEAD"):
+		return
+	path = request.path or "/"
+	if normalise_host(request.host) not in config.hosts or not in_spaces(config, path):
+		return
+	route_map = route_map_or_none()
+	page = route_map.page(path) if route_map is not None and route_map.wiki3 else None
+	if page is not None and page[0].lower() in config.spaces:
+		frappe.local.lang = config.spaces[page[0].lower()]
+
+
 def after_request(response=None, request=None):
 	try:
 		_after_request(response, request)
@@ -237,9 +264,12 @@ def body_rules(config: Config, path: str, response, args=None):
 	head = set_html_lang(head, language)
 	head = set_meta_language(head, language)
 	head = add_hreflang(head, config, route_map, slug)
-	head = add_title_suffix(head, config.title_suffix)
-	head = add_site_name(head, config.site_name)
-	rest = set_logo_href(rest, route_map.first[space], space)  # a page of the map: its space has a first
+	if route_map.wiki3:  # the title is `meta_title` of the page, the header has no logo link
+		head = add_site_name(head, config.site_name, replace=True)
+	else:
+		head = add_title_suffix(head, config.title_suffix)
+		head = add_site_name(head, config.site_name)
+		rest = set_logo_href(rest, route_map.first[space], space)  # a page of the map: its space has a first
 	new = head + rest
 	return None if new == data else new
 
@@ -319,9 +349,16 @@ def add_title_suffix(head: bytes, suffix: str) -> bytes:
 	return head[: match.start(2)] + text + escaped + head[match.end(2) :]
 
 
-def add_site_name(head: bytes, site_name: str) -> bytes:
-	if not site_name or OG_SITE_NAME.search(head):
+def add_site_name(head: bytes, site_name: str, replace: bool = False) -> bytes:
+	"""Add `og:site_name`; `replace` (Wiki 3, which prints the name of the space there) sets the one that is there."""
+	if not site_name:
 		return head
+	present = OG_SITE_NAME.search(head)
+	if present:
+		if not replace:
+			return head
+		tag = _set_attr(present.group(0), CONTENT_ATTR, b"content", _attr(site_name))
+		return head[: present.start()] + tag + head[present.end() :]
 	tag = b'<meta property="og:site_name" content="' + _attr(site_name) + b'">'
 	og_title = OG_TITLE.search(head)
 	at = og_title.end() if og_title else len(head)

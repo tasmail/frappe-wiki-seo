@@ -6,6 +6,7 @@ The fixture keeps the bytes the hook reads and edits: everything up to the end o
 `<head>`), the dark-mode script that follows it, the navbar up to the end of its brand container (the logo anchor),
 and the script of the Wiki Settings (it holds `data-fd-hreflang` and `.navbar-brand` as text, which the hook must not
 take for tags). The SVG sprites, the navbar items, the sidebar and the content are cut and marked by comments.
+A page of Wiki 3 (it has no such navbar) keeps the whole `<head>` and nothing of the body.
 """
 
 import re
@@ -13,7 +14,20 @@ import sys
 from pathlib import Path
 
 
+def cut_wiki3(page: str, source: str) -> str:
+	"""A page of Wiki 3: the hook edits only the `<head>`, so the fixture is everything up to the opening `<body>` tag."""
+	body = re.search(r"<body\b[^>]*>", page)
+	return (
+		page[: body.end()]
+		+ "\n<!-- fixture: the body cut -->\n</body>\n</html>\n"
+		+ f"<!-- fixture: cut by scripts/cut_fixture.py from {source} as a local Frappe 16 site served it"
+		+ " on 2026-12-25 (Wiki 3.7.0, 4ddc7dc0) -->\n"
+	)
+
+
 def cut(page: str, source: str) -> str:
+	if '<nav class="wiki-navbar' not in page:
+		return cut_wiki3(page, source)
 	body = re.search(r"<body\b[^>]*>", page)
 	script_end = page.index("</script>", body.end()) + len("</script>")
 	nav = page.index('<nav class="wiki-navbar')
