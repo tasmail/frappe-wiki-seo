@@ -1,8 +1,8 @@
 # frappe-wiki-seo
 
-Server-side SEO for Frappe Wiki pages: lang, hreflang, title suffix and X-Robots-Tag through an after_request hook.
+Server-side SEO for Frappe Wiki pages: lang, hreflang, title suffix and X-Robots-Tag through request hooks.
 
-The Frappe app `wiki_seo` (Frappe v15, the Wiki app of `frappe/wiki`). It does nothing until a site has the site config key
+The Frappe app `wiki_seo` (Frappe v15 with Wiki 2 and Frappe v16 with Wiki 3, the Wiki app of `frappe/wiki`). It does nothing until a site has the site config key
 `wiki_seo`; with the key it fixes the HTML of the Wiki pages as they are served and adds `X-Robots-Tag` to the error
 pages and the service pages of the site. It does not import, change or fork the Wiki app.
 
@@ -60,6 +60,18 @@ space (so the editor, the revisions, a new page, a patch preview and every non-W
 
 A missing element skips its rule only. A rewritten page carries `X-Wiki-Seo: 1`. The rewrite is idempotent.
 
+**Wiki 3 (Frappe v16).** A site that has the DocType `Wiki Document` runs Wiki 3, and the app does there only what the
+Wiki lacks. Wiki 3 writes the title itself (`meta_title` of the page, which the publisher of the pages sets) and has no
+logo link, so the title and the logo rules do not run. It renders a page in the language of the visitor, not of the
+space, so a second hook, `before_request` (`wiki_seo.hook.before_request`), sets the language of the request to the
+language of the space for a `GET` or `HEAD` of a page of the route map on a configured host: `<html lang>`, the language
+meta and the interface texts of the page then come out right from the Wiki itself (and so does a page that the Wiki
+caches). It never raises; on a failure the page is rendered in the language of the visitor. The body rules that stay:
+`<html lang>` and the language meta (a no-op after the first hook), the `hreflang` links, and `og:site_name`, where the
+name of the space that Wiki 3 prints is replaced by `site_name`. The header rules are the same. The route map is made
+from the published spaces and their published documents that are neither a group nor an external link (two queries),
+and the `doc_events` of Wiki Document delete its key. `title_suffix` is not used on Wiki 3.
+
 **Route map.** `{route: (space, slug)}` and the first page of each sidebar, made by two `frappe.get_all` queries (the
 sidebars of the Wiki Spaces, the published Wiki Pages) and kept in `frappe.cache` under `wiki_seo:routes` for 600 s. The
 `doc_events` of Wiki Page (`on_update`, `on_trash`, `after_rename`) and Wiki Space (`on_update`, `on_trash`) delete the
@@ -72,7 +84,8 @@ first space of the config that publishes the slug).
 
 ## Configuration
 
-The site config key `wiki_seo` (one JSON object), read on every request: a change needs no restart. A missing or malformed
+The site config key `wiki_seo` (one JSON object), read on every request: a change needs no restart (Frappe v16 keeps
+the site config in memory for a short time: a change, the kill switch too, acts within about a minute). A missing or malformed
 field takes the default; unknown fields are ignored.
 
 | Field | Meaning | Default |
@@ -126,8 +139,8 @@ pytest --cov
 ```
 
 The unit tests run without a bench against a `frappe` stub (`tests/conftest.py`) and real werkzeug responses. The
-fixtures in `tests/fixtures/` are the head and the navbar of Wiki pages as two sites served them (cut by
-`scripts/cut_fixture.py`), the pages and language pairs of the documentation publisher of the infrastructure repository
+fixtures in `tests/fixtures/` are the head and the navbar of Wiki pages as two sites served them and the head of the
+same page as a local Frappe v16 site with Wiki 3 served it (`wiki3_*.html`; all cut by `scripts/cut_fixture.py`), the pages and language pairs of the documentation publisher of the infrastructure repository
 (`pairs.json`: the parity of the `hreflang` pairs with its browser script) and the configuration its deploy script writes
 (`infra_config.json`: the contract between the two sides).
 

@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en" dir="ltr" class="scroll-pt-20">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        
+    How to Change Localization Settings in FossDoc | FossDoc
+
+    </title>
+
+    <meta name="title" content="How to Change Localization Settings in FossDoc | FossDoc"><meta property="og:site_name"  content="FossDoc documentation"><meta name="description" content="By default, FossDoc server uses the localization parameters of your operating system."><meta name="image" content="https://www.fossdoc.com/files/fossdoc-share-uk.png"><meta name="language" content="en"><meta property="og:type"  content="article"><meta property="og:title"  content="How to Change Localization Settings in FossDoc | FossDoc"><meta property="og:description"  content="By default, FossDoc server uses the localization parameters of your operating system."><meta property="og:image"  content="https://www.fossdoc.com/files/fossdoc-share-uk.png"><meta name="twitter:title" content="How to Change Localization Settings in FossDoc | FossDoc"><meta name="twitter:description" content="By default, FossDoc server uses the localization parameters of your operating system."><meta name="twitter:image" content="https://www.fossdoc.com/files/fossdoc-share-uk.png"><meta name="twitter:card" content="summary_large_image">
+    
+    
+    <link rel="canonical" href="https://site-qa.fossdoc.com/en/docs/howto-change-localization">
+    <link rel="alternate" type="text/markdown" href="https://site-qa.fossdoc.com/en/docs/howto-change-localization.md">
+    
+    
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FossDoc documentation", "item": "https://site-qa.fossdoc.com/en/docs"}, {"@type": "ListItem", "position": 2, "name": "How to Change Localization Settings in FossDoc", "item": "https://site-qa.fossdoc.com/en/docs/howto-change-localization"}]}</script>
+    
+
+    <link rel="stylesheet" href="/assets/wiki/css/tailwind.css?v=cf019ac4a37c1d70ea1b32fee492227b">
+
+    <!-- Hide x-cloak elements until Alpine loads -->
+    <style>
+        [x-cloak] { display: none !important; }
+        /* Sidebar collapsed state before Alpine loads */
+        html[data-sidebar-collapsed] .wiki-sidebar { width: 0 !important; border-inline-end-width: 0 !important; }
+        html[data-sidebar-collapsed] .wiki-sidebar-toggle { inset-inline-start: 0.5rem !important; }
+        html:not([data-sidebar-collapsed]) .wiki-sidebar-toggle { inset-inline-start: calc(18rem - 0.25rem); }
+    </style>
+
+    <!-- Theme + sidebar initialization - must run before page renders to prevent flash -->
+    <script>
+        (function() {
+            // `theme` is frappe-ui's key, which the editor SPA now writes through
+            // useColorScheme; `wiki-theme` is what both surfaces used before and
+            // is still read so an existing preference survives. frappe-ui also
+            // stores 'system', which resolves against the OS.
+            let stored = null;
+            try {
+                stored = localStorage.getItem('theme') || localStorage.getItem('wiki-theme');
+            } catch(e) {}
+            const theme = stored === 'dark' || stored === 'light'
+                ? stored
+                : stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches
+                    ? 'dark'
+                    // Default to light theme if no preference is stored
+                    : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+
+            // Read sidebar collapsed state to prevent layout shift
+            try {
+                var sidebarState = localStorage.getItem('sidebar.isCollapsed');
+                if (sidebarState === 'true') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '');
+                }
+            } catch(e) {}
+        })();
+
+        // CSRF token for API requests
+        window.CSRF_TOKEN = '4acfc8095789803b816812a5cd37deb2b04c36a3a8b692062cacfafd';
+    </script>
+
+    <script src="/assets/wiki/js/vendor/alpinejs/plugins/persist.js"></script>
+    <script src="/assets/wiki/js/vendor/alpinejs/plugins/collapse.js"></script>
+
+    <script defer src="/assets/wiki/js/vendor/alpinejs/core.js"></script>
+
+    
+<link rel="icon" href="/files/fossdoc-favicon.svg">
+
+
+    <!-- wiki-publisher:start --><style>a.wiki-link[aria-current=page]{background:rgba(217,56,30,.09);box-shadow:inset 3px 0 0 #d9381e;font-weight:600}</style><script>(function () {
+	var SPACES = {"docs":"uk","ru/docs":"ru","en/docs":"en"}, PAIRS = {"abbyy-integration":["uk","ru"],"access-rights-levels":["uk","ru"],"accounts-number":["uk","ru"],"add-file-link":["uk","ru"],"administrator-documentation":["uk","ru"],"administrator-extended-documentation":["uk","ru"],"administrator-manual":["uk","ru"],"advanced-rout-settings":["uk","ru"],"approval-with-departments-heads":["uk","ru"],"archive":["uk","ru"],"arm":["uk","ru"],"assistant-work":["uk","ru"],"attached-files":["uk","ru"],"audit":["uk","ru"],"automatic-transfer-documents-to-subfolders":["uk","ru"],"bitis-manual":["uk","ru"],"calcfields":["uk","ru"],"choosing-database":["uk","ru"],"civils-work":["uk","ru"],"client-documentation":["uk","ru"],"common-card-settings":["uk","ru"],"configuring-webclient-on-iis-server":["uk","ru"],"connect-server-settings":["uk","ru"],"control":["uk","ru"],"control-dep-work":["uk","ru"],"control-routing":["uk","ru"],"create-document-type":["uk","ru"],"db-transfer-wizard":["uk","ru"],"departments-manual":["uk","ru"],"doc-journal":["uk","ru"],"docrouts":["uk","ru"],"docs-execution-status":["uk","ru"],"docs-numbers":["uk","ru"],"docs-overview":["uk","ru","en"],"doctypes":["uk","ru"],"document-chat":["uk","ru"],"document-files-blocking":["uk","ru"],"document-mark":["uk","ru"],"document-registration":["uk","ru"],"documentlibrary":["uk","ru"],"documents-libraries":["uk","ru"],"dokumentooborot-dlja-biznesa":["uk","ru"],"domain":["uk","ru"],"ecp":["uk","ru"],"edit-date-index":["uk","ru"],"email-server-settings":["uk","ru"],"external-modules":["uk","ru"],"file-size-restrictions":["uk","ru"],"folders-tree":["uk","ru"],"fossbap":["uk","ru"],"fossdoc-implementation":["uk","ru"],"fossdoc-internet":["uk","ru"],"fossdoc-twolan":["uk","ru"],"fossdoc-work":["uk","ru"],"fossmail":["uk","ru"],"gettingstarted":["uk","ru"],"gettingstarted-2":["uk","ru"],"gettingstarted-3":["uk","ru"],"gettingstarted-4":["uk","ru"],"gettingstarted-5":["uk","ru"],"gettingstarted-6":["uk","ru"],"gettingstarted-7":["uk","ru"],"gettingstarted-8":["uk","ru"],"golden-gate-testimonial":["uk","ru"],"history":["uk","ru"],"how-to-create-email-account":["uk","ru"],"how-to-set-access-rights":["uk","ru"],"howto-admincustomize-views-of-folders-and-documents":["uk","ru"],"howto-admincustomize-views-of-folders-and-documents-admincustomization-of-the-type-of-document":["uk","ru"],"howto-admincustomize-views-of-folders-and-documents-admincustomization-of-the-type-of-folder":["uk","ru"],"howto-change-localization":["uk","ru","en"],"howto-class-schedule":["uk","ru"],"howto-client-configuration":["uk","ru"],"howto-collaboration-folders":["uk","ru"],"howto-create-a-document-type":["uk","ru","en"],"howto-create-a-document-type-create-a-document-library":["uk","ru"],"howto-create-a-document-type-create-a-document-type":["uk","ru"],"howto-create-a-document-type-deleting-doctypes-and-libraries":["uk","ru"],"howto-create-a-document-type-manage-folders-to-store-documents":["uk","ru"],"howto-create-a-document-type-working-with-documents":["uk","ru"],"howto-create-a-template-for-printing":["uk","ru","en"],"howto-create-a-template-for-printing-template-preparation":["uk","ru","en"],"howto-create-a-template-for-printing-template-print":["uk","ru","en"],"howto-create-business-application":["uk","ru","en"],"howto-create-business-application-configuring-access-to-a-folder":["uk","ru","en"],"howto-create-business-application-creating-a-basic-document-type":["uk","ru","en"],"howto-create-business-application-document-fields":["uk","ru","en"],"howto-create-business-application-document-functions":["uk","ru","en"],"howto-create-business-application-preparation-of-the-route":["uk","ru","en"],"howto-create-business-application-test-the-solution":["uk","ru","en"],"howto-create-business-application-use-of-the-mechanism-of-inherited-types":["uk","ru","en"],"howto-create-email-account":["uk","ru","en"],"howto-create-structure-organization":["uk","ru","en"],"howto-create-structure-organization-tree-brances":["uk","ru"],"howto-create-structure-organization-user-management":["uk","ru"],"howto-customize-views-of-folders-and-documents-customization-of-the-type-of-folder":["uk","ru"],"howto-customize-views-of-folders-and-documents-view-filter":["uk","ru"],"howto-customize-views-of-folders-and-documents-virtual-folder":["uk","ru"],"howto-delegation-of-powers":["uk","ru","en"],"howto-doc-copy":["uk","ru"],"howto-document":["uk","ru","en"],"howto-document-library":["uk","ru"],"howto-document-templates":["uk","ru","en"],"howto-document-type":["uk","ru"],"howto-documents-assembling":["uk","ru","en"],"howto-documents-search":["uk","ru"],"howto-email-server-settings":["uk","ru","en"],"howto-enabled-disabled-delete-routes":["uk","ru","en"],"howto-export-import":["uk","ru","en"],"howto-fast-insertion-of-text":["uk","ru"],"howto-fdmp-backup":["ru","en"],"howto-field-types":["uk","ru","en"],"howto-field-types-complex":["uk","ru"],"howto-fields-calculated-value":["uk","ru"],"howto-fields-default-value":["uk","ru","en"],"howto-history-and-statistics-of-the-document":["uk","ru"],"howto-history-and-statistics-of-the-document-enabling-of-the-statistics-and-history":["uk","ru"],"howto-history-and-statistics-of-the-document-review-of-the-statistics-and-history":["uk","ru"],"howto-history-and-statistics-of-the-document-starting-the-statistics":["uk","ru"],"howto-hr-automation":["uk","ru","en"],"howto-import-files":["uk","ru"],"howto-information-system-implementation":["uk","ru","en"],"howto-inner-accounts":["uk","ru"],"howto-link-copy":["uk","ru"],"howto-microsoft-office-documents-merging-vs-temlates-fosslook":["uk","ru"],"howto-mysql-backup":["ru","en"],"howto-mysql-fosslook":["uk","ru","en"],"howto-period-of-execution-of-orders":["uk","ru","en"],"howto-periodic-tasks":["uk","ru","en"],"howto-provide-access-to-folders-and-documents-delegation-of-authority-by-the-administrator":["uk","ru","en"],"howto-provide-access-to-folders-and-documents-provide-access-to-folders-and-documents":["uk","ru","en"],"howto-publication-of-documents":["uk","ru"],"howto-related-documents":["uk","ru","en"],"howto-related-documents-auto":["uk","ru"],"howto-related-documents-manual":["uk","ru"],"howto-restrict-access-to-individual-documents":["uk","ru","en"],"howto-search-the-entire-database":["uk","ru"],"howto-setting-eds":["uk","ru"],"howto-setting-the-order-of-folders":["uk","ru"],"howto-share-documents-orders-co-workers":["uk","ru"],"howto-share-documents-orders-subdivision":["uk","ru","en"],"howto-share-documents-route-control-points":["uk","ru","en"],"howto-ssl-server-settings":["uk","ru"],"howto-staff-departments":["uk","ru"],"howto-standard-document":["uk","ru"],"howto-struktura":["uk","ru"],"howto-use-fosslook":["uk","ru"],"howto-users-csv-import":["uk","ru"],"howto-work-with-directories":["uk","ru"],"howtoinstall":["uk","ru"],"iit-client-manual":["uk","ru"],"iit-manual":["uk","ru"],"install-overview":["uk","ru"],"installtroubleshooting":["uk","ru"],"integrations-overview":["uk","ru"],"internetmail":["uk","ru"],"journal":["uk","ru"],"klassifikacija-informacionnyh-sistem":["uk","ru"],"last-login-time":["uk","ru"],"library-counterparty":["uk","ru"],"library-edms":["uk","ru"],"library-edms-digitalsign":["uk","ru"],"library-edms-import-ad":["uk","ru"],"library-edms-nomenklature":["uk","ru"],"library-edms-projects":["uk","ru"],"library-edms-projects-to-registration":["uk","ru"],"library-edms-qrcodes":["uk","ru"],"library-edms-registration":["uk","ru"],"library-edms-tasks":["uk","ru"],"library-mail":["uk","ru"],"library-server":["uk","ru"],"library-workflows":["uk","ru"],"library-workflows-acting-users":["uk","ru"],"library-workflows-delete-by-group":["uk","ru"],"library-workflows-display-options":["uk","ru"],"library-workflows-fill-task-content":["uk","ru"],"library-workflows-manual-tasks-processing":["uk","ru"],"library-workflows-notifs":["uk","ru"],"library-workflows-personal-templates-policy":["uk","ru"],"library-workflows-stop-on-negative":["uk","ru"],"library-workflows-task-coloring":["uk","ru"],"library-workflows-template-tools":["uk","ru"],"library-workflows-term-reminders":["uk","ru"],"library-workflows-visibility":["uk","ru"],"license-upgrade":["uk","ru"],"links":["uk","ru"],"memorandum":["uk","ru"],"mobileid":["uk","ru"],"modhistory":["uk","ru"],"modules":["uk","ru"],"obuchenie-sed":["uk","ru"],"order-types":["uk","ru"],"orgstructure":["uk","ru"],"password-policy":["uk","ru"],"perepiska-sed":["uk","ru"],"podkluchenie-sed":["uk","ru"],"podpis-documenta-sed":["uk","ru"],"portal-setup":["uk","ru"],"preparation-of-the-route":["uk","ru"],"print-resolution":["uk","ru"],"project-wizard":["uk","ru"],"project-work":["uk","ru"],"ptah":["uk","ru"],"qrcode":["uk","ru"],"reference-dictionaries":["uk","ru"],"regnum-reserv":["uk","ru"],"reminder":["uk","ru"],"reminder-email":["uk","ru"],"report-work":["uk","ru"],"resolution-work":["uk","ru"],"route-template-points":["uk","ru"],"routing-notifier":["uk","ru"],"saas-change-password":["uk","ru","en"],"saas-first-login":["uk","ru","en"],"saas-install-programs":["uk","ru","en"],"saas-my-servers":["uk","ru","en"],"saas-rent-server":["uk","ru","en"],"server-tasks":["uk","ru"],"server-upgrade":["uk","ru"],"sev":["uk","ru"],"sev-npa":["uk","ru"],"sev-settings":["uk","ru"],"shared-contacts":["uk","ru"],"show-vice-performers":["uk","ru"],"sql-economy":["uk","ru"],"statistic":["uk","ru"],"storage":["uk","ru"],"svjazannye-dokumenty":["uk","ru"],"system-settings":["uk","ru"],"tendencii-razvitija-sed":["uk","ru"],"test-the-route":["uk","ru"],"testimonial1":["uk","ru"],"testimonial2":["uk","ru"],"testimonial3":["uk","ru"],"two-factor-auth":["uk","ru"],"user-management":["uk","ru"],"user-manual":["uk","ru"],"user-templates":["uk","ru"],"users-groups":["uk","ru"],"vchasno":["uk","ru"],"vhod-ishod":["uk","ru"],"vhodyashiye":["uk","ru"],"vybor-sed":["uk","ru"],"web-server":["uk","ru"],"web-server-settings":["uk","ru"],"webportal":["uk","ru"],"workflows-dictionary":["uk","ru"]};
+	function apply() {
+		var match = /^\/((?:ru\/|en\/)?docs)(?:\/([^\/]+))?\/?$/.exec(location.pathname);
+		if (!match || !SPACES[match[1]]) {
+			return;
+		}
+		document.documentElement.lang = SPACES[match[1]];
+		Array.prototype.forEach.call(document.querySelectorAll('link[data-fd-hreflang]'), function (link) {
+			link.remove();
+		});
+		var languages = match[2] && PAIRS[match[2]];
+		if (!languages) {
+			return;
+		}
+		var spaces = {};
+		Object.keys(SPACES).forEach(function (space) {
+			spaces[SPACES[space]] = space;
+		});
+		var add = function (code, language) {
+			var link = document.createElement('link');
+			link.rel = 'alternate';
+			link.hreflang = code;
+			link.href = location.origin + '/' + spaces[language] + '/' + match[2];
+			link.setAttribute('data-fd-hreflang', '');
+			document.head.appendChild(link);
+		};
+		languages.forEach(function (language) {
+			add(language, language);
+		});
+		add('x-default', languages.indexOf('uk') >= 0 ? 'uk' : languages[0]);
+	}
+	apply();
+	['pushState', 'replaceState'].forEach(function (name) {
+		var original = window.history[name];
+		if (typeof original !== 'function') {
+			return;
+		}
+		window.history[name] = function () {
+			var result = original.apply(this, arguments);
+			try {
+				apply();
+			} catch (error) {
+				/* the navigation goes on */
+			}
+			return result;
+		};
+	});
+	window.addEventListener('popstate', apply);
+})();
+</script><!-- wiki-publisher:end -->
+</head><body class="min-h-screen antialiased bg-[var(--surface-base)] text-[var(--ink-gray-9)] text-base max-w-[2000px] mx-auto"
+      >
+<!-- fixture: the body cut -->
+</body>
+</html>
+<!-- fixture: cut by scripts/cut_fixture.py from /en/docs/howto-change-localization as a local Frappe 16 site served it on 2026-12-25 (Wiki 3.7.0, 4ddc7dc0) -->

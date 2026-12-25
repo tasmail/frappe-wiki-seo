@@ -5,9 +5,10 @@ Rules for AI coding agents and humans working in this repository. The plan of th
 
 ## Scope and status
 
-The app fixes the served HTML of the Wiki pages of a Frappe v15 site (`<html lang>`, the language meta, the `hreflang`
+The app fixes the served HTML of the Wiki pages of a Frappe v15 (Wiki 2) or v16 (Wiki 3) site (`<html lang>`, the language meta, the `hreflang`
 links, the title suffix, `og:site_name`, the logo link) and adds `X-Robots-Tag` to the service paths and the HTML error
-pages, through one `after_request` hook. It does not import or change the Wiki app, and it touches no other page. Do not
+pages, through one `after_request` hook; on Wiki 3 the Wiki writes the title itself, so a `before_request` hook sets
+the language of a page to the language of its space and the title and logo rules do not run (README, "Wiki 3"). It does not import or change the Wiki app, and it touches no other page. Do not
 widen it (Builder pages, other headers, other sites' templates) without the owner's word.
 Built: the hook, the route map, the unit tests. Nothing is installed on a site yet. The deploy side (the release group, the
 playbook that installs the app and writes the site config key `wiki_seo`) is in `tasmail/erpnext-infra`; the README of
@@ -51,7 +52,7 @@ Plan approval never authorises a side effect, a merge or a deploy. Nothing is pu
 
 ## Code conventions
 
-- Frappe v15 only (`frappe>=15,<16` in `[tool.bench.frappe-dependencies]`, `dependencies = []` in `pyproject.toml`), flit,
+- Frappe v15 and v16 (`frappe>=15,<17` in `[tool.bench.frappe-dependencies]`, `dependencies = []` in `pyproject.toml`), flit,
   Python `>=3.10`.
 - **Tabs**, line length 110 (`ruff format`).
 - Commit messages: one imperative English sentence without a prefix ("Add ...", "Fix ..."), one logical change per commit.

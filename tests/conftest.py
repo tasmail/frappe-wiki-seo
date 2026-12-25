@@ -2,7 +2,7 @@
 
 The stub module is made once, so the modules of the app that import `frappe` keep working; the autouse fixture resets its
 state for every test. `frappe.get_all` answers the two queries of `wiki_seo.routes.build` from in-memory tables
-(`FRAPPE.wiki`); the responses and requests are real werkzeug objects.
+(`FRAPPE.wiki`: a `Wiki` for Wiki 2, a `Wiki3` for Wiki 3); the responses and requests are real werkzeug objects.
 """
 
 import sys
@@ -87,10 +87,59 @@ class Wiki:
 		return [(name, route) for name, (route, published) in self.pages.items() if published]
 
 
+class Wiki3:
+	"""The rows of Wiki Space and Wiki Document (the tree of Wiki 3) that the stub serves."""
+
+	def __init__(self):
+		self.spaces = {}  # name -> (route, is_published)
+		self.documents = []  # (route, wiki_space, is_published, is_group, is_external_link)
+		self.queries = []
+
+	def add_space(self, route, slugs, published=1, unpublished=(), groups=(), links=()):
+		"""A space with the pages `slugs`; `groups` and `links` are group and external-link documents."""
+		name = f"{route}#space"
+		self.spaces[name] = (route, published)
+		for slug in (*slugs, *groups, *links):
+			self.documents.append(
+				(
+					f"{route}/{slug}",
+					name,
+					0 if slug in unpublished else 1,
+					int(slug in groups),
+					int(slug in links),
+				)
+			)
+
+	def get_all(self, doctype, filters=None, fields=None, limit_page_length=None, as_list=False):
+		self.queries.append(doctype)
+		assert as_list and limit_page_length == 0
+		if doctype == "Wiki Space":
+			assert filters == {"is_published": 1} and fields == ["name", "route"]
+			return [(name, route) for name, (route, published) in self.spaces.items() if published]
+		assert doctype == "Wiki Document" and fields == ["route", "wiki_space"]
+		assert filters == {
+			"is_published": 1,
+			"is_group": 0,
+			"is_external_link": 0,
+			"wiki_space": ("is", "set"),
+		}
+		return [
+			(route, space)
+			for route, space, published, group, link in self.documents
+			if published and not group and not link and space
+		]
+
+
 def _make_frappe():
 	frappe = types.ModuleType("frappe")
 	frappe.log = _Logger()
 	frappe.logger = lambda name=None: frappe.log
+	# a site has the DocType `Wiki Document` only with Wiki 3: `FRAPPE.wiki` is then a `Wiki3`
+	frappe.db = types.SimpleNamespace(
+		exists=lambda doctype, name: (
+			(doctype, name) == ("DocType", "Wiki Document") and isinstance(frappe.wiki, Wiki3)
+		)
+	)
 	frappe.get_all = lambda *args, **kwargs: frappe.wiki.get_all(*args, **kwargs)
 	sys.modules["frappe"] = frappe
 	return frappe
@@ -128,6 +177,17 @@ def frappe_stub():
 def fossdoc(frappe_stub):
 	"""The site config of the FossDoc site and its three spaces, the page of the fixtures in all of them."""
 	frappe_stub.local.conf["wiki_seo"] = dict(FOSSDOC)
+	frappe_stub.wiki.add_space("docs", ["docs-overview", "howto-change-localization", "uk-only"])
+	frappe_stub.wiki.add_space("ru/docs", ["docs-overview", "howto-change-localization", "ru-en"])
+	frappe_stub.wiki.add_space("en/docs", ["docs-overview", "howto-change-localization", "ru-en"])
+	return frappe_stub
+
+
+@pytest.fixture
+def fossdoc3(frappe_stub):
+	"""The FossDoc site on Wiki 3: the same configuration and pages as `fossdoc`, in the tree of Wiki 3."""
+	frappe_stub.local.conf["wiki_seo"] = dict(FOSSDOC)
+	frappe_stub.wiki = Wiki3()
 	frappe_stub.wiki.add_space("docs", ["docs-overview", "howto-change-localization", "uk-only"])
 	frappe_stub.wiki.add_space("ru/docs", ["docs-overview", "howto-change-localization", "ru-en"])
 	frappe_stub.wiki.add_space("en/docs", ["docs-overview", "howto-change-localization", "ru-en"])
